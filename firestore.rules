@@ -1,0 +1,92 @@
+rules_version = '2';
+
+// KOUWA attendance / HR
+// - Employee: read/update only own employees/{uid} (cannot change role/username),
+//   create/read only own punches.
+// - Admin (employees/{uid}.role == 'admin'): read/write all employees and punches,
+//   write settings.
+// - settings/office: readable by any signed-in user, writable only by admin.
+// Paste this whole file into Firebase Console > Firestore Database > Rules > Publish.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/employees/$(request.auth.uid))
+        && get(/databases/$(database)/documents/employees/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /employees/{uid} {
+      // Own profile, or admin sees everyone.
+      allow read: if isOwner(uid) || isAdmin();
+
+      // Only admin creates employee profile docs (including for a new Auth user).
+      // The very first admin doc must be created manually in Firebase Console,
+      // because no admin exists yet to pass isAdmin().
+      allow create: if isAdmin();
+
+      // Admin can edit anyone. Employee can edit own profile but cannot
+      // escalate role or change username.
+      allow update: if isAdmin()
+        || (isOwner(uid)
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.username == resource.data.username);
+
+      allow delete: if isAdmin();
+    }
+
+    match /punches/{punchId} {
+      // Own punches, or admin sees all punches.
+      allow read: if isAdmin()
+        || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      // Employee creates only own punch, with required fields and valid type.
+      allow create: if isSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.type in ['in', 'out']
+        && request.resource.data.dateKey is string
+        && request.resource.data.method is string;
+
+      // Only admin corrects/deletes punches. Employees cannot edit history.
+      allow update, delete: if isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+
+    // Company website (KOWA): published posts and company info are public,
+    // only admin writes. Images are public-read by document id (unguessable),
+    // only admin uploads/deletes them.
+    match /sitePosts/{postId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /siteImages/{imageId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /siteSettings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
