@@ -101,8 +101,8 @@ textarea{min-height:150px;line-height:1.8;resize:vertical}
   <div id="page-home" class="page-wrap">
     <div class="hero">
       <img src="logo-full.jpg" alt="株式会社 紘和 KOWA">
-      <h1>一般土木・造成・外構・解体工事</h1>
-      <p>兵庫県姫路市を拠点に、若さと行動力で一つひとつの現場を丁寧に施工します。</p>
+      <h1 id="heroTitle">一般土木・造成・外構・解体工事</h1>
+      <p id="heroSub">兵庫県姫路市を拠点に、若さと行動力で一つひとつの現場を丁寧に施工します。</p>
       <div class="cta">
         <a class="btn gold" href="#posts">施工実績を見る</a>
         <a class="btn secondary" href="#contact">お問い合わせ</a>
@@ -161,13 +161,13 @@ textarea{min-height:150px;line-height:1.8;resize:vertical}
     <section class="page">
       <h2 class="sec">採用情報</h2>
       <div class="card">
-        <h3>一緒に働く仲間を募集しています</h3>
-        <p>株式会社 紘和では、国籍を問わず、一緒に働く仲間を募集しています。土木・造成・外構・解体の現場で、確かな技術を身につけたい方、体を動かす仕事が好きな方を歓迎します。未経験の方も、まずはお気軽にご相談ください。</p>
+        <h3 id="recruitTitle">一緒に働く仲間を募集しています</h3>
+        <p id="recruitBody" style="white-space:pre-wrap">株式会社 紘和では、国籍を問わず、一緒に働く仲間を募集しています。土木・造成・外構・解体の現場で、確かな技術を身につけたい方、体を動かす仕事が好きな方を歓迎します。未経験の方も、まずはお気軽にご相談ください。</p>
         <p style="margin-top:14px"><a class="btn gold" href="#contact">応募・相談する</a></p>
       </div>
       <div class="card" style="margin-top:16px">
-        <h3>Tuyển dụng (Tiếng Việt)</h3>
-        <p>Công ty KOWA tại Himeji, Hyogo đang tuyển nhân viên làm các công việc thổ mộc, san lấp mặt bằng, ngoại thất và phá dỡ. Không phân biệt quốc tịch, người chưa có kinh nghiệm cũng có thể trao đổi trước. Quan tâm xin liên hệ với công ty qua mục お問い合わせ.</p>
+        <h3 id="recruitViTitle">Tuyển dụng (Tiếng Việt)</h3>
+        <p id="recruitViBody" style="white-space:pre-wrap">Công ty KOWA tại Himeji, Hyogo đang tuyển nhân viên làm các công việc thổ mộc, san lấp mặt bằng, ngoại thất và phá dỡ. Không phân biệt quốc tịch, người chưa có kinh nghiệm cũng có thể trao đổi trước. Quan tâm xin liên hệ với công ty qua mục お問い合わせ.</p>
       </div>
     </section>
   </div>
@@ -200,7 +200,12 @@ textarea{min-height:150px;line-height:1.8;resize:vertical}
           <button class="btn secondary small" id="btnAdminLogout" type="button">ログアウト</button>
         </div>
 
-        <h2 class="sec" style="margin-top:30px">記事の管理</h2>
+        <div class="row" style="margin-top:22px">
+          <a class="btn secondary small" href="#admin" onclick="document.getElementById('adminPostsSec').scrollIntoView({behavior:'smooth'});return false;">Bài viết（記事）</a>
+          <a class="btn secondary small" href="#admin" onclick="document.getElementById('adminCompanySec').scrollIntoView({behavior:'smooth'});return false;">Thông tin công ty（会社情報）</a>
+          <a class="btn secondary small" href="#admin" onclick="document.getElementById('adminContentSec').scrollIntoView({behavior:'smooth'});return false;">Tuyển dụng・Dịch vụ・Trang chủ（採用・事業・ホーム）</a>
+        </div>
+        <h2 class="sec" id="adminPostsSec" style="margin-top:30px">Bài viết（記事の管理）</h2>
         <div class="row">
           <button class="btn gold" id="btnNewPost" type="button">＋ 新しい記事を書く</button>
           <button class="btn secondary" id="btnImportSeeds" type="button">見本記事5件を取り込む</button>
@@ -240,7 +245,7 @@ textarea{min-height:150px;line-height:1.8;resize:vertical}
           <div id="edPreview" style="margin-top:20px"></div>
         </div>
 
-        <h2 class="sec" style="margin-top:36px">会社情報の編集</h2>
+        <h2 class="sec" id="adminCompanySec" style="margin-top:36px">Thông tin công ty（会社情報の編集）</h2>
         <div class="card">
           <label for="setRepresentative">代表者</label><input id="setRepresentative" type="text">
           <label for="setAddress">住所</label><input id="setAddress" type="text" placeholder="例：兵庫県姫路市○○町1-2-3">
@@ -249,7 +254,25 @@ textarea{min-height:150px;line-height:1.8;resize:vertical}
           <label for="setArea">対応エリア</label><input id="setArea" type="text" placeholder="例：姫路市を中心に兵庫県内">
           <label for="setHours">営業時間</label><input id="setHours" type="text" placeholder="例：8:00〜17:00（日曜・祝日休み）">
           <label for="setLicenses">許可・登録</label><input id="setLicenses" type="text">
-          <p style="margin-top:18px"><button class="btn gold" id="btnSaveSettings" type="button">会社情報を保存</button></p>
+          <p style="margin-top:18px"><button class="btn gold" id="btnSaveSettings" type="button">Lưu thông tin công ty（会社情報を保存）</button></p>
+        </div>
+
+        <h2 class="sec" id="adminContentSec" style="margin-top:36px">Tuyển dụng・Dịch vụ・Trang chủ（採用・事業内容・ホームの編集）</h2>
+        <div class="card">
+          <h3>Trang chủ（ホーム）</h3>
+          <label for="setHeroTitle">Tiêu đề lớn（見出し）</label><input id="setHeroTitle" type="text">
+          <label for="setHeroSub">Dòng giới thiệu（紹介文）</label><textarea id="setHeroSub" style="min-height:80px"></textarea>
+          <h3 style="margin-top:28px">Dịch vụ（事業内容）</h3>
+          <div id="setServices"></div>
+          <h3 style="margin-top:28px">Tuyển dụng tiếng Nhật（採用情報）</h3>
+          <label for="setRecruitTitle">Tiêu đề（見出し）</label><input id="setRecruitTitle" type="text">
+          <label for="setRecruitBody">Nội dung（本文）</label><textarea id="setRecruitBody"></textarea>
+          <h3 style="margin-top:28px">Tuyển dụng tiếng Việt</h3>
+          <label for="setRecruitViTitle">Tiêu đề</label><input id="setRecruitViTitle" type="text">
+          <label for="setRecruitViBody">Nội dung</label><textarea id="setRecruitViBody"></textarea>
+          <h3 style="margin-top:28px">Liên hệ（お問い合わせ）</h3>
+          <label for="setContactNote">Dòng ghi chú（案内文）</label><textarea id="setContactNote" style="min-height:80px"></textarea>
+          <p style="margin-top:18px"><button class="btn gold" id="btnSaveContent" type="button">Lưu nội dung（内容を保存）</button></p>
         </div>
       </div>
     </section>
@@ -293,7 +316,15 @@ const SERVICES = [
 
 const DEFAULT_SETTINGS = {
   representative:"", address:"", phone:"", email:"",
-  area:"姫路市を中心に兵庫県内", hours:"", licenses:""
+  area:"姫路市を中心に兵庫県内", hours:"", licenses:"",
+  heroTitle:"一般土木・造成・外構・解体工事",
+  heroSub:"兵庫県姫路市を拠点に、若さと行動力で一つひとつの現場を丁寧に施工します。",
+  services:null,
+  recruitTitle:"一緒に働く仲間を募集しています",
+  recruitBody:"株式会社 紘和では、国籍を問わず、一緒に働く仲間を募集しています。土木・造成・外構・解体の現場で、確かな技術を身につけたい方、体を動かす仕事が好きな方を歓迎します。未経験の方も、まずはお気軽にご相談ください。",
+  recruitViTitle:"Tuyển dụng (Tiếng Việt)",
+  recruitViBody:"Công ty KOWA tại Himeji, Hyogo đang tuyển nhân viên làm các công việc thổ mộc, san lấp mặt bằng, ngoại thất và phá dỡ. Không phân biệt quốc tịch, người chưa có kinh nghiệm cũng có thể trao đổi trước. Quan tâm xin liên hệ với công ty qua mục お問い合わせ.",
+  contactNote:"工事のお見積り・ご相談、採用に関するお問い合わせを受け付けています。"
 };
 
 // 見本記事（Facebookの施工投稿をもとに書き直し。管理画面から取り込むと編集できます）
@@ -379,10 +410,22 @@ function renderDetail(post){
   hydrateImages($("postDetail"));
   document.title = post.title + "｜株式会社 紘和 KOWA";
 }
+function currentServices(){
+  return (Array.isArray(settings.services) && settings.services.length===4) ? settings.services : SERVICES;
+}
 function renderServices(){
-  const html = SERVICES.map(s=>`<div class="card"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></div>`).join("");
+  const html = currentServices().map(s=>`<div class="card"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></div>`).join("");
   $("homeServices").innerHTML = html;
   $("serviceGrid").innerHTML = html;
+}
+function renderContent(){
+  $("heroTitle").textContent = settings.heroTitle || DEFAULT_SETTINGS.heroTitle;
+  $("heroSub").textContent = settings.heroSub || DEFAULT_SETTINGS.heroSub;
+  $("recruitTitle").textContent = settings.recruitTitle || DEFAULT_SETTINGS.recruitTitle;
+  $("recruitBody").textContent = settings.recruitBody || DEFAULT_SETTINGS.recruitBody;
+  $("recruitViTitle").textContent = settings.recruitViTitle || DEFAULT_SETTINGS.recruitViTitle;
+  $("recruitViBody").textContent = settings.recruitViBody || DEFAULT_SETTINGS.recruitViBody;
+  renderServices();
 }
 function renderCompany(){
   const rows = [
@@ -403,7 +446,7 @@ function renderCompany(){
   $("contactCard").innerHTML = `
     <h3>株式会社 紘和 KOWA</h3>
     <p>${settings.address ? esc(settings.address) : '<span class="muted">住所は準備中です。</span>'}</p>
-    <p>工事のお見積り・ご相談、採用に関するお問い合わせを受け付けています。</p>
+    <p>${esc(settings.contactNote || DEFAULT_SETTINGS.contactNote)}</p>
     ${tel}${mail}${map}
     ${!settings.phone && !settings.email ? '<p class="muted">電話番号・メールアドレスは管理画面から登録すると、ここに表示されます。</p>' : ""}`;
   $("callbar").innerHTML = settings.phone
@@ -417,6 +460,7 @@ async function loadSettings(){
     if(snap.exists()) settings = {...DEFAULT_SETTINGS, ...snap.data()};
   }catch(e){ /* 公開前のルール未設定でも見本表示は続ける */ }
   renderCompany();
+  renderContent();
 }
 async function loadPosts(){
   let list = [];
@@ -620,6 +664,19 @@ $("btnPreviewPost").onclick = ()=>{
   hydrateImages($("edPreview"));
 };
 
+function fillContentForm(){
+  $("setHeroTitle").value = settings.heroTitle||"";
+  $("setHeroSub").value = settings.heroSub||"";
+  $("setServices").innerHTML = currentServices().map((sv,i)=>`
+    <label>Dịch vụ ${i+1}（事業${i+1}）</label>
+    <input type="text" data-service-name="${i}" value="${esc(sv.name)}">
+    <textarea data-service-desc="${i}" style="min-height:70px;margin-top:8px">${esc(sv.desc)}</textarea>`).join("");
+  $("setRecruitTitle").value = settings.recruitTitle||"";
+  $("setRecruitBody").value = settings.recruitBody||"";
+  $("setRecruitViTitle").value = settings.recruitViTitle||"";
+  $("setRecruitViBody").value = settings.recruitViBody||"";
+  $("setContactNote").value = settings.contactNote||"";
+}
 function fillSettingsForm(){
   $("setRepresentative").value = settings.representative||"";
   $("setAddress").value = settings.address||"";
@@ -628,6 +685,7 @@ function fillSettingsForm(){
   $("setArea").value = settings.area||"";
   $("setHours").value = settings.hours||"";
   $("setLicenses").value = settings.licenses||"";
+  fillContentForm();
 }
 $("btnSaveSettings").onclick = async ()=>{
   settings = {...settings,
@@ -638,6 +696,23 @@ $("btnSaveSettings").onclick = async ()=>{
     await setDoc(doc(db,"siteSettings","company"), {...settings, updatedAt:serverTimestamp()});
     renderCompany();
     showMsg("会社情報を保存しました。","ok");
+  }catch(e){ showMsg("保存できませんでした。" + String(e.message||e), "err"); }
+};
+
+$("btnSaveContent").onclick = async ()=>{
+  const services = currentServices().map((sv,i)=>({
+    name: document.querySelector(`[data-service-name="${i}"]`).value.trim() || sv.name,
+    desc: document.querySelector(`[data-service-desc="${i}"]`).value.trim()
+  }));
+  settings = {...settings, services,
+    heroTitle:$("setHeroTitle").value.trim(), heroSub:$("setHeroSub").value.trim(),
+    recruitTitle:$("setRecruitTitle").value.trim(), recruitBody:$("setRecruitBody").value.trim(),
+    recruitViTitle:$("setRecruitViTitle").value.trim(), recruitViBody:$("setRecruitViBody").value.trim(),
+    contactNote:$("setContactNote").value.trim()};
+  try{
+    await setDoc(doc(db,"siteSettings","company"), {...settings, updatedAt:serverTimestamp()});
+    renderContent(); renderCompany();
+    showMsg("Đã lưu nội dung. Mở các tab Trang chủ / Dịch vụ / Tuyển dụng để xem.","ok");
   }catch(e){ showMsg("保存できませんでした。" + String(e.message||e), "err"); }
 };
 
